@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل قاعات الاختبارات النهائية | كلية القريات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6f5;
+    --card:#ffffff;
+    --primary:#0f6b5c;
+    --primary-dark:#0a4f44;
+    --accent:#c9a54a;
+    --text:#1d2a28;
+    --muted:#6b7b78;
+    --error:#b4382f;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(15,107,92,.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(201,165,74,.12), transparent 45%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 20px 50px rgba(10,79,68,.12);
+    overflow:hidden;
+  }
+  .head{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;
+    text-align:center;
+    padding:32px 24px 28px;
+    position:relative;
+  }
+  .head::after{
+    content:"";
+    position:absolute;bottom:0;left:50%;
+    transform:translateX(-50%);
+    width:60px;height:4px;border-radius:4px 4px 0 0;
+    background:var(--accent);
+  }
+  .icon{
+    width:56px;height:56px;margin:0 auto 14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.15);
+    display:grid;place-items:center;
+  }
+  .head h1{font-size:1.45rem;font-weight:800;margin-bottom:6px}
+  .head p{font-size:.95rem;opacity:.85}
+  .body{padding:28px 24px 30px}
+  label{display:block;font-weight:700;margin-bottom:10px;font-size:1rem}
+  .field{display:flex;flex-direction:column;gap:12px}
+  input{
+    width:100%;
+    font-family:inherit;
+    font-size:1.35rem;
+    letter-spacing:2px;
+    text-align:center;
+    padding:14px 16px;
+    border:2px solid #dbe4e2;
+    border-radius:14px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+    direction:ltr;
+  }
+  input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,107,92,.12)}
+  button{
+    font-family:inherit;
+    font-size:1.1rem;
+    font-weight:700;
+    color:#fff;
+    background:var(--primary);
+    border:none;
+    border-radius:14px;
+    padding:14px;
+    cursor:pointer;
+    transition:background .2s, transform .1s;
+  }
+  button:hover{background:var(--primary-dark)}
+  button:active{transform:scale(.98)}
+  .result{margin-top:24px;display:none}
+  .result.show{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .found{
+    text-align:center;
+    border:2px solid rgba(15,107,92,.18);
+    background:linear-gradient(180deg,#f2faf8,#fff);
+    border-radius:16px;
+    padding:22px 18px;
+  }
+  .found .label{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+  .found .hall{
+    font-size:3.2rem;font-weight:800;color:var(--primary);line-height:1.1;
+  }
+  .found .building{
+    display:inline-block;margin-top:10px;
+    background:var(--accent);color:#fff;font-weight:700;
+    padding:6px 16px;border-radius:999px;font-size:1rem;
+  }
+  .found .dua{
+    margin-top:18px;padding-top:14px;
+    border-top:1px dashed #d5e2df;
+    color:var(--muted);font-size:.9rem;line-height:1.8;
+  }
+  .notfound{
+    text-align:center;
+    border:2px solid rgba(180,56,47,.2);
+    background:#fdf4f3;
+    color:var(--error);
+    border-radius:16px;
+    padding:18px;
+    line-height:1.8;
+    font-weight:500;
+  }
+  footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="head">
+    <div class="icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6.5-8-12a8 8 0 0 1 16 0c0 5.5-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <h1>دليل قاعات الاختبارات النهائية</h1>
+    <p>كلية القريات · الفصل التدريبي الأول 1448</p>
+  </div>
+
+  <div class="body">
+    <form id="searchForm" class="field" autocomplete="off">
+      <label for="tid">أدخل رقمك التدريبي</label>
+      <input id="tid" type="text" inputmode="numeric" placeholder="مثال: 446123456" maxlength="12" required>
+      <button type="submit">بحث</button>
+    </form>
+
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer>في حال عدم ظهور رقمك، يرجى مراجعة شؤون المتدربين</footer>
+
+<script>
+  // ===== بيانات القاعات =====
+  // لإضافة قاعة جديدة: أضف عنصرًا جديدًا بنفس الشكل
+  const HALLS = [
+    {
+      hall: "203",
+      building: "3",
+      ids: [
+        446223301,446135265,445221129,446132949,446184716,446233813,446234812,
+        446266416,446240802,446122205,446243639,446230454,446260115,446232226,
+        445221223,446266439,445221218,446247811,446241064,446133248,446247789,
+        446234726,445176801,446122210,446237743,446235066,446247809,446241198,
+        446242470,446232092,446242796,444324139,446244737,446239643,446222036
+      ]
+    },
+    {
+      hall: "202",
+      building: "3",
+      ids: [
+        446243690,446259327,446143387,446238276,446242725,445221242,445123014,
+        446235687,446159358,446230515,446223316,446122291,446242703,446233691,
+        446118376,446122296,446118835,446135519,446242515,446242977,446237941,
+        446133991,446266513,446244623,446118248,446259159,446118241,446118246,
+        445221215,446122068,446143634
+      ]
+    }
+  ];
+
+  // فهرس سريع: رقم المتدرب -> القاعة
+  const INDEX = {};
+  HALLS.forEach(h => h.ids.forEach(id => INDEX[String(id)] = h));
+
+  // تحويل الأرقام العربية (٠-٩) والفارسية إلى إنجليزية وحذف المسافات
+  function normalize(v){
+    return v
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/\D/g, "");
+  }
+
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("tid");
+  const result = document.getElementById("result");
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const id = normalize(input.value);
+    const match = INDEX[id];
+
+    if (!id){
+      result.innerHTML = `<div class="notfound">الرجاء إدخال الرقم التدريبي</div>`;
+    } else if (match){
+      result.innerHTML = `
+        <div class="found">
+          <div class="label">قاعة اختبارك</div>
+          <div class="hall">${match.hall}</div>
+          <div class="building">مبنى ${match.building}</div>
+          <div class="dua">
+            اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا<br>
+            نتمنى لك التوفيق والنجاح 🌿
+          </div>
+        </div>`;
+    } else {
+      result.innerHTML = `
+        <div class="notfound">
+          لم يتم العثور على الرقم التدريبي <b dir="ltr">${id}</b><br>
+          تأكد من الرقم أو راجع شؤون المتدربين
+        </div>`;
+    }
+    result.classList.remove("show");
+    void result.offsetWidth;
+    result.classList.add("show");
+  });
+</script>
+</body>
+</html>
